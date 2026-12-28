@@ -2,7 +2,7 @@
 
 Ruby-like programming language with native .NET integration. Built entirely with (AI).
 
-**Initial release: January 1, 2027.**
+**Initial Release: January 1, 2027.**
 
 ## Requirements
 .NET SDK 10.0+
@@ -15,3 +15,6 @@ Experimental. Currently under active development. Features and syntax may change
 
 ## Official Website
 https://rubynet.editordenis4.workers.dev/
+
+## Official Discord Community
+https://discord.gg/8MzExnf7B
