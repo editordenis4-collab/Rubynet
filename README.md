@@ -1,0 +1,14 @@
+# Rubynet 
+
+Ruby-like programming language with native .NET integration. Built entirely with (AI).
+
+**Initial release: January 1, 2027.**
+
+## Requirements
+.NET SDK 10.0+
+
+## Status
+Experimental. Currently under active development. Features and syntax may change.
+
+## License
+[MIT License]
