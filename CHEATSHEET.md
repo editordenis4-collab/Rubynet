@@ -2,7 +2,7 @@
 
 ## Comments, Separators & End Data
 
-```ruby
+```
 # single-line comment
 =begin
   multi-line block comment (column 0)
@@ -15,7 +15,7 @@ __END__
 
 ## Literals
 
-```ruby
+```
 # Numbers
 42
 1_000_000
@@ -165,7 +165,7 @@ nil
 
 ## Variables, Constants & Pseudo-Variables
 
-```ruby
+```
 local = 1
 @ivar = 2
 @@cvar = 3
@@ -192,7 +192,7 @@ RUBY_PLATFORM
 
 ## Assignment & Destructuring
 
-```ruby
+```
 x = 1
 x += 1
 x -= 1
@@ -246,7 +246,7 @@ a || (b = 2)
 
 ## Operators
 
-```ruby
+```
 # Arithmetic
 a + b
 a - b
@@ -304,7 +304,7 @@ a...
 
 ## I/O & Formatting
 
-```ruby
+```
 puts
 puts "line"
 puts "a", "b"
@@ -337,7 +337,7 @@ printf("%s: %d\n", "count", 3)
 
 ## Conditionals
 
-```ruby
+```
 if c
   a
 elsif d
@@ -384,7 +384,7 @@ end
 
 ## Pattern Matching
 
-```ruby
+```
 case val
 in 1 | 2 | 3 => n then n
 in 18.. if flag then "adult"
@@ -414,7 +414,7 @@ val => 1 | 2 => n
 
 ## Loops & Flow Control
 
-```ruby
+```
 while c
   body
 end
@@ -478,7 +478,7 @@ debugger
 
 ## Methods & Functions
 
-```ruby
+```
 def name
   1
 end
@@ -547,7 +547,7 @@ at_exit { cleanup }
 
 ## Blocks, Procs, Lambdas & Composition
 
-```ruby
+```
 fn do
   body
 end
@@ -604,7 +604,7 @@ obj.itself
 
 ## Classes, Modules & Object Model
 
-```ruby
+```
 module M
   include Other
   prepend Trace
@@ -715,7 +715,7 @@ M::Sub::ClassName
 
 ## Multiline Chaining
 
-```ruby
+```
 result = items
   .select { |x| x > 0 }
   .map { |x| x * 2 }
@@ -728,7 +728,7 @@ val = System
 
 ## Exceptions & Catch/Throw
 
-```ruby
+```
 begin
   raise
   raise "err"
@@ -776,7 +776,7 @@ NotImplementedError; IOError; StopIteration
 
 ## Core Built-In Methods
 
-```ruby
+```
 # Conversion
 Integer("42"); Integer("ff", 16); Integer("0xff"); Integer("0b101"); Integer("0o77")
 Float("3.14"); String(42); Array(x)
@@ -916,7 +916,7 @@ lz.to_a; lz.force; lz.eager; lz.entries; lz.each { |x| }; lz.inspect; lz.to_s
 
 ## Auto-Prelude Stdlib
 
-```ruby
+```
 # Struct & Data
 Point = Struct.new(:x, :y)
 PointKw = Struct.new(:x, :y, keyword_init: true)
@@ -1001,7 +1001,7 @@ system("echo ok")
 
 ## .NET / CLR Interop
 
-```ruby
+```
 # Loading & Importing
 require "System.Text.Json"
 require "Avalonia.Desktop"
@@ -1080,3 +1080,35 @@ GC.count
 GC.disable
 GC.enable
 ```
+
+## CLI Commands & Package Management
+
+```bash
+# Run, check & build
+rubynet main.rbn
+rubynet check main.rbn
+rubynet build main.rbn [--windows-x64|--linux-x64|--macos-x64|--dll|--rbc] [-o output]
+
+# Package management (with dependency resolution, size preview & y/N confirmation)
+rubynet install <PackageId> [version] [--prerelease]
+rubynet uninstall <PackageId> [...]
+rubynet remove <PackageId> [...]
+rubynet list
+rubynet packages
+
+# Two-way conversion
+rubynet cs main.rbn [-o output]    # .rbn -> .cs + auto-generated .csproj
+rubynet rbn main.cs [-o output]    # .cs  -> .rbn (experimental)
+
+# Disable ANSI colors in CLI output
+NO_COLOR=1 rubynet list
+```
+
+## Universal .NET Interop Notes (Current Runtime)
+
+- **Auto-chaining `require`:** `require "Lib"` automatically loads installed companion packages sharing the same dot-prefix (e.g. `Lib.*`) and parent packages when requiring `Lib.Sub`.
+- **`ref` / `out` overrides:** `class MySub < BaseClass` supports overriding abstract/virtual CLR methods with `ref` and `out` parameters.
+- **Custom Attributes (runtime helper):** `ClrSubclassBuilder.AddClassAttribute(cls, typeof(MyAttribute), args)` attaches CLR attributes when emitting subclasses.
+- **`Expression<Func<...>>`:** closures with AST support translate to `.NET Expression Trees` (properties, fields, arithmetic, comparisons, logical ops, method calls, ternaries, conversions, nullables), falling back to `Expression.Invoke` when unsupported.
+- **.NET 10 / .NET 11:** `.NET 10` is the baseline; `net11.0` targets and DLLs are only selected when running on a `.NET 11+` runtime (`Environment.Version.Major >= 11`).
+- **Error classification:** undefined names ending in `?`/`!` (e.g. `include?`) and lowercase names are classified as Rubynet methods/variables rather than `.NET` types.
