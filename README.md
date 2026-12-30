@@ -2,7 +2,7 @@
 
 Ruby-like programming language with native .NET integration. Built entirely with (AI).
 
-**Initial Release: January 1, 2027.**
+**Initial Release: Coming Soon.**
 
 ## Requirements
 .NET SDK 10.0+
